@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="東京大学大学院・生物科学専攻対策のランダム一問一答150問">
+  <meta name="theme-color" content="#205493">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="東大生物一問一答">
+  <title>東大生物 一問一答</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./data/questions.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div>
+        <h1>東大生物 一問一答</h1>
+        <p class="subtitle">分子生物学・細胞生物学・動物学｜検証・修正済み150問</p>
+      </div>
+      <div class="count" id="deckCount"></div>
+    </header>
+
+    <div id="loadError" class="load-error" hidden></div>
+
+    <section class="controls" aria-label="出題条件">
+      <label>
+        分野
+        <select id="category">
+          <option value="すべて">すべて</option>
+          <option value="分子生物学">分子生物学</option>
+          <option value="細胞生物学">細胞生物学</option>
+          <option value="動物学">動物学</option>
+        </select>
+      </label>
+      <label>
+        確実性
+        <select id="certainty">
+          <option value="すべて">すべて</option>
+          <option value="確立">確立</option>
+          <option value="条件依存">条件依存</option>
+          <option value="未確定部分あり">未確定部分あり</option>
+        </select>
+      </label>
+      <label class="toggle">
+        <input type="checkbox" id="priorityOnly">
+        重点問題のみ
+      </label>
+      <button id="newDeck" class="small-button">条件を反映</button>
+    </section>
+
+    <article class="card" aria-live="polite">
+      <div class="meta">
+        <span class="pill" id="categoryPill"></span>
+        <span class="priority hidden" id="priorityMark">★ 重点</span>
+        <span class="certainty-badge hidden" id="certaintyBadge"></span>
+        <span class="count" id="questionNumber"></span>
+      </div>
+      <p class="question" id="question">読み込み中…</p>
+
+      <div class="answer-wrap hidden" id="answerWrap">
+        <div class="answer-label">模範解答</div>
+        <p class="answer" id="answer"></p>
+        <div class="uncertainty hidden" id="uncertaintyBox">
+          <strong>確実性に関する注意</strong>
+          <span id="uncertaintyText"></span>
+        </div>
+        <div class="note hidden" id="note"></div>
+      </div>
+
+      <div class="spacer"></div>
+
+      <div class="actions">
+        <button id="reveal" class="primary">答えを見る</button>
+        <button id="correct" class="good" disabled>正解</button>
+        <button id="incorrect" class="bad" disabled>不正解</button>
+        <button id="next">次の問題</button>
+      </div>
+    </article>
+
+    <section class="stats" aria-label="学習記録">
+      <div class="statline">
+        <span>回答 <strong id="answered">0</strong></span>
+        <span>正解 <strong class="good" id="correctCount">0</strong></span>
+        <span>不正解 <strong class="bad" id="incorrectCount">0</strong></span>
+        <span>正答率 <strong id="accuracy">—</strong></span>
+      </div>
+      <button id="reset" class="small-button">記録をリセット</button>
+    </section>
+
+    <p class="help">一巡するまで重複しません。Space：答え　1：正解　2：不正解　N：次へ</p>
+  </main>
+</body>
+</html>

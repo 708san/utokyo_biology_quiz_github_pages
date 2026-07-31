@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Utokyo Biology Quiz Questions",
+  "type": "array",
+  "minItems": 150,
+  "maxItems": 150,
+  "items": {
+    "type": "object",
+    "required": [
+      "id",
+      "category",
+      "priority",
+      "question",
+      "answer",
+      "note",
+      "certainty",
+      "uncertainty_note"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 150
+      },
+      "category": {
+        "enum": [
+          "分子生物学",
+          "細胞生物学",
+          "動物学"
+        ]
+      },
+      "priority": {
+        "type": "boolean"
+      },
+      "question": {
+        "type": "string",
+        "minLength": 1
+      },
+      "answer": {
+        "type": "string",
+        "minLength": 1
+      },
+      "note": {
+        "type": "string"
+      },
+      "certainty": {
+        "enum": [
+          "確立",
+          "条件依存",
+          "未確定部分あり"
+        ]
+      },
+      "uncertainty_note": {
+        "type": "string"
+      }
+    }
+  }
+}
